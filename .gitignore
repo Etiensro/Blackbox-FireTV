@@ -1,0 +1,18 @@
+# Herramientas portables y temporales locales
+tools/
+.venv/
+
+# Carpetas de compilacion temporal de Apktool
+newblackbox-src/build/
+newblackbox-src/dist/
+
+# Restos de analisis (por si se vuelven a generar)
+container-src/
+decompiled/
+dump/
+
+# Binarios, firmas y logs
+*.apk
+*.idsig
+*.txt
+*.log

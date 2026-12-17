@@ -1,0 +1,57 @@
+.class public Ltop/niunaijun/blackbox/fake/service/IAccountManagerProxy$getPackagesAndVisibilityForAccount;
+.super Ltop/niunaijun/blackbox/fake/hook/MethodHook;
+.source "IAccountManagerProxy.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Ltop/niunaijun/blackbox/fake/service/IAccountManagerProxy;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "getPackagesAndVisibilityForAccount"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackbox/fake/hook/ProxyMethod;
+    value = "getPackagesAndVisibilityForAccount"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 348
+    invoke-direct {p0}, Ltop/niunaijun/blackbox/fake/hook/MethodHook;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected hook(Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Throwable;
+        }
+    .end annotation
+
+    .line 352
+    invoke-static {}, Ltop/niunaijun/blackbox/fake/frameworks/BAccountManager;->get()Ltop/niunaijun/blackbox/fake/frameworks/BAccountManager;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    aget-object p2, p3, p2
+
+    check-cast p2, Landroid/accounts/Account;
+
+    invoke-virtual {p1, p2}, Ltop/niunaijun/blackbox/fake/frameworks/BAccountManager;->getPackagesAndVisibilityForAccount(Landroid/accounts/Account;)Ljava/util/Map;
+
+    move-result-object p1
+
+    return-object p1
+.end method
